@@ -372,5 +372,21 @@ class HotTap:
         link.write(self.status_packet())
 
 
+def open_editor():
+    """The key editor runs as a separate process (its own window and Tk loop)."""
+    import subprocess
+    if getattr(sys, "frozen", False):
+        cmd = [sys.executable, "--editor"]
+    else:
+        pyw = os.path.join(os.path.dirname(sys.executable), "pythonw.exe")
+        cmd = [pyw if os.path.exists(pyw) else sys.executable, os.path.abspath(__file__), "--editor"]
+    subprocess.Popen(cmd, close_fds=True)
+
+
 if __name__ == "__main__":
-    palmlink.run(HotTap())
+    if "--editor" in sys.argv:
+        import editor
+        editor.main()
+    else:
+        import pystray
+        palmlink.run(HotTap(), [pystray.MenuItem("Configure keys...", lambda: open_editor(), default=True)])

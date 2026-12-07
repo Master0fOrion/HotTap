@@ -12,7 +12,7 @@ BEGIN
   BUTTONS "OK"
 END
 
-VERSION ID 1 "1.0"
+VERSION ID 1 "1.1"
 
 /* palmOne ARMlet (from the StatusBar SDK sample): reads the Tungsten T3 slider position */
 DATA "ARMC" ID 1 "slider_armlet.dat"

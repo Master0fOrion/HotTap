@@ -9,7 +9,13 @@ lock the PC and drive **OBS** (record, stream, scenes, mute) - keys light up wit
 * Palm OS 5.2-style HotSync-like connect animation; portrait and landscape
 
 ## Keys
-Edit `%APPDATA%\HotTap\hottap.json` (tray menu -> *Settings*); the Palm updates within a second.
+Double-click the tray icon (or right-click -> **Configure keys...**) to open the key editor:
+page tabs and the 4x3 key grid on the left, actions on the right. Drag an action onto a key,
+drag keys to swap them, and set the title, icon, hotkey (press **Record** and type it), app or file,
+OBS scene or input, and when the key lights up. Every change is saved at once; the Palm updates within a second.
+
+Under the hood it is `%APPDATA%\HotTap\hottap.json`, which can also be edited by hand
+(tray menu -> *Settings*):
 ```json
 {"label": "Mic", "icon": "mute", "do": {"obs": {"req": "ToggleInputMute", "inputName": "Mic/Aux"}}, "lit": "mute:Mic/Aux"}
 {"label": "Shot", "icon": "shot", "do": {"keys": "win+shift+s"}}
