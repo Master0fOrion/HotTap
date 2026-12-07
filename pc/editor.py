@@ -121,8 +121,11 @@ class Icons:
                             outline=ACCENT if selected else (LIT if lit else KEYB), width=(3 if selected or lit else 2) * s)
         ic = key.get("icon")
         if ic in GLYPH and self.font:
-            f = self.font.font_variant(size=int(size * .42 * s))
-            d.text((size * s / 2, size * s * .42), chr(GLYPH[ic]), font=f, fill=ICON_COL.get(ic, "white"), anchor="mm")
+            f = self.font.font_variant(size=int(size * (.42 if key.get("label") else .5) * s))
+            ch = chr(GLYPH[ic])
+            l, t, r, b = f.getbbox(ch)          # centre the glyph's real outline, not its font box
+            cx, cy = size * s / 2, size * s * (.42 if key.get("label") else .5)
+            d.text((cx - (l + r) / 2, cy - (t + b) / 2), ch, font=f, fill=ICON_COL.get(ic, "white"))
         if key.get("label"):
             f = self.text.font_variant(size=int(size * .14 * s))
             d.text((size * s / 2, size * s * .80), key["label"], font=f, fill="white", anchor="mm")
